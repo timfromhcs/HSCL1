@@ -108,3 +108,11 @@ booted-artifact evidence missing).
 5. Write the result into `docs/BUILD_LOG.md` (phase, command, counts, artifact hash) and flip the row here.
 6. If an item needs a booted VM and no candidate exists, mark `BLOCKED` with the reason and move on.
 7. Three failed remedies on one item → write the blocker, then continue with the next independent item.
+
+## Cloud maintenance pass (2026-11-29)
+
+| ID | Item | Gate | Status |
+|---|---|---|---|
+| Q-81 | Close Dependabot PRs #64–#67 after the lockfile commit reaches `main` | PRs closed/merged, CI green on `main` | **DONE locally / BLOCKED on GitHub** — all four diffs applied with `git apply` after individual `--check`; 8/8 CI checks green on each PR. This token has no write scope (`gh api … .permissions` all false), so the PRs stay open. Evidence: BUILD_LOG Phase 11. |
+| Q-82 | README honesty pass: stable status, full ISO hash, no signature claim, correct doc links | `test_doc_links.py`, `test_claims_table.py` (not runnable here: no Python) | **IMPLEMENTED, CI gate pending** — see BUILD_LOG Phase 11 and `docs/AGENT_HANDOFF.md` §2. |
+| Q-83 | New release after the dependency/docs maintenance | real ISO build + boot + 8 GB install + installed boot + parts + `verify_release_consistency.py --github` 24/0 | **BLOCKED** — 15 GB disk/2 vCPU sandbox, no Python/Rust, and `release.yml` requires ISO parts on every published release. No new tag was created; `v1.0.0` remains the verified stable artifact. Next steps in `docs/AGENT_HANDOFF.md` §3/§7. |

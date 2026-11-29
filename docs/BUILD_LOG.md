@@ -4011,3 +4011,28 @@ In-guest proof: rebooted installed disk (`artifacts/boot-installed-rc13-avatar-t
   - Merged dependabot PR #63 (`chore(deps): update dtolnay/rust-toolchain requirement to 2c76c034f9e32a5d6e2c104dc4df23a22476db04`) in `.github/workflows/fuzz.yml` with all 8 CI checks green.
   - Hardened `tests/unit/test_detect_panic.py` and `tests/unit/test_harness_panic_report.py` with `pytest.importorskip("PIL")` so environments without Pillow skip cleanly instead of raising unhandled `ModuleNotFoundError`.
   - Verified `cargo test --all --no-fail-fast`: **276 passed / 0 failed** in 10.22 s.
+
+## Phase 11: Cloud-side maintenance pass (2026-11-29)
+
+- **Environment:** cloud container, 15 GB free disk, 2 vCPU, 8 GB RAM, `/dev/kvm` present but no usable SMM host;
+  **no `python3`, no `cargo`/`rustc`** in PATH. Consequently `scripts/forge.py`, `pytest`, `cargo test`,
+  `build_website.py`, ISO builds and GitHub release creation could not run in this pass. `gh` has no write scope
+  (`.permissions` all false; `gh auth status` reports an invalid `GH_TOKEN`). All four Dependabot PRs (#64-#67)
+  had **8/8 green CI checks** each; that is the evidence used for the lockfile change. README/doc changes must be
+  validated by CI after push.
+- **Q-81 (open Dependabot PRs #64-#67):** applied all four patches with `gh pr diff N | git apply -` after each
+  individual `git apply --check` succeeded. `Cargo.lock`: `anyhow 1.0.105`, `clap 4.6.9`, `clap_complete 4.6.12`,
+  `clap_mangen 0.3.4`, `syn 3.0.10` (via clap 4.6.9). 16 insertions / 16 deletions. The PRs themselves remain
+  open on GitHub because this token cannot write; a follow-up agent with write scope must close/merge them.
+- **Q-82 (README honesty pass):** `pre-alpha live ISO` -> `stable 1.0.0 live ISO`; abbreviated ISO hash now
+  `d23a0bbee06c...` instead of the ambiguous `d23a0bbe.`; `Pre-release assets` -> `Stable and prerelease assets`
+  plus an explicit "SHA-256 only, not cryptographically signed" note; `pre-alpha boundaries` -> `verified scope and
+  remaining gaps`; the outdated "Roadmap to v1.0.0" link is marked historical and `docs/AGENT_HANDOFF.md` is linked.
+- **Release decision:** **no new release published.** Every `release: published` event triggers
+  `.github/workflows/release.yml`, which requires ISO split parts and `SHA256SUMS`; a source-only tag would fail
+  that gate. The verified stable artifact remains `v1.0.0` / `d23a0bbee06c...`. The full continuation plan and the
+  exact release commands are in `docs/AGENT_HANDOFF.md`.
+- **Research revalidated via `webfetch`** (`websearch` returns HTTP 403 here): Ubuntu 26.04 LTS notes (5 years to
+  2031, 6 GB/25 GB desktop guidance), Kubuntu 26.04 (Plasma 6.6, Qt 6.10.2, KDE Frameworks 6.24, kernel 7.0,
+  security until 2029), Kali official OCI images (no default metapackage), Tails warnings (no OS protects against
+  firmware/hardware compromise or end-to-end correlation). URLs and conclusions are in `docs/AGENT_HANDOFF.md` section 5.
