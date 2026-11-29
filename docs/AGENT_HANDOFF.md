@@ -41,6 +41,8 @@ Tor-geroutete Privacy-Session, Recovery-Key-Flow, Installer-Fault-Injection. Sie
    dass nur SHA-256, **keine** Signatur vorhanden ist; „pre-alpha boundaries“ → „verified scope and remaining gaps“;
    veralteter „Roadmap to v1.0.0“-Link als historisch markiert; Link auf diesen Handoff ergänzt.
 
+3. **Integriert:** PR [#68](https://github.com/timfromhcs/HSCL1/pull/68) mit Squash-Commit `6d3da28` in `main` gemergt (2026-11-29). PR-CI 8/8 grün, main-CI 12/12 grün, 0 Fehler. Die vier ursprünglichen Dependabot-PRs #64-#67 sind damit obsolet und können geschlossen werden.
+
 ---
 
 ## 3. Offene Arbeiten, in sinnvoller Reihenfolge

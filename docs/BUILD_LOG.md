@@ -4036,3 +4036,13 @@ In-guest proof: rebooted installed disk (`artifacts/boot-installed-rc13-avatar-t
   2031, 6 GB/25 GB desktop guidance), Kubuntu 26.04 (Plasma 6.6, Qt 6.10.2, KDE Frameworks 6.24, kernel 7.0,
   security until 2029), Kali official OCI images (no default metapackage), Tails warnings (no OS protects against
   firmware/hardware compromise or end-to-end correlation). URLs and conclusions are in `docs/AGENT_HANDOFF.md` section 5.
+
+### Phase 11 completion (2026-11-29) - integration
+
+- PR `https://github.com/timfromhcs/HSCL1/pull/68` was squash-merged into `main`:
+  merge commit `6d3da286b7ed37f740d01908a9f2008a25d035f1` (`mergedAt` 2026-11-29T18:05:56Z).
+- PR checks: **8/8 pass**, 0 fail. Main checks on the merge commit: **12/12 success, 0 failure, 0 pending**
+  (Rust fmt/clippy/tests, cargo audit, cargo deny, Python/shell/tokens, QML, HCSEASYMATH, HCSUDA ubuntu+windows,
+  Dependabot x4). No local gates were runnable in the sandbox (no Python/Rust); all results come from CI.
+- Q-81 and Q-82 are DONE in the queue; Q-83 (new release) remains **BLOCKED** for the reason recorded in
+  `docs/AGENT_HANDOFF.md`. `v1.0.0` remains the only verified stable release.
