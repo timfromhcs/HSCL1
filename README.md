@@ -38,7 +38,7 @@
 
 > [!IMPORTANT]
 > **Status: Stable (`1.0.0`).**
-> HSCL1 is verified **in virtual machines only** (UEFI firmware under QEMU on Windows with WHPX acceleration; recorded runs used QEMU 9.2.0 and 11.1). The current artifact is `HSCL1-1.0.0-amd64.iso` (`d23a0bbe.`, 5,027,201,024 B, built from `6664491`, xz, clean tree): UEFI boot at **4 GB** reached the desktop, `scripts/qa_report.py` exits 0 (9 checks ok, one `info` line about Secure Boot), and 11-page Control Center visual audit completed. Verified in QEMU:
+> HSCL1 is verified **in virtual machines only** (UEFI firmware under QEMU on Windows with WHPX acceleration; recorded runs used QEMU 9.2.0 and 11.1). The current artifact is `HSCL1-1.0.0-amd64.iso` (`d23a0bbee06c…`, 5,027,201,024 B, built from `6664491`, xz, clean tree): UEFI boot at **4 GB** reached the desktop, `scripts/qa_report.py` exits 0 (9 checks ok, one `info` line about Secure Boot), and 11-page Control Center visual audit completed. Verified in QEMU:
 >
 > - an **unencrypted installation at 8 GB** on `HSCL1-1.0.0` (`All done. HSCL1 1.0.0 has been installed`, Finish page captured) followed by **installed boot into KDE Plasma with SDDM avatar verified** - **4 GB is the live-desktop minimum, not the install minimum**: the same scenario at 4 GB panicked (`KERNEL PANIC! … Attempted to kill init! exitcode=0x0000000b`) and left an EFI partition with no `/EFI` (Q-74). Earlier 4 GB installs were recorded on `HSCL1-rc1` (`f8ae5c52…`) and were not repeated since;
 > - an **LUKS2 installation** at 8 GB (wrong passphrase refused by cryptsetup, correct one unlocks, `LUKS volumes open: 1`); a 6 GB LUKS run panicked once - evidence from the 0.1.5 candidate line;
@@ -60,7 +60,7 @@
 
 ## 🚀 Quickstart: Try It in QEMU
 
-Test the verified pre-alpha live ISO in a hardware-accelerated disposable virtual machine with a single command:
+Test the verified stable `1.0.0` live ISO in a hardware-accelerated disposable virtual machine with a single command:
 
 ### Windows (WHPX Acceleration)
 ```powershell
@@ -305,7 +305,7 @@ HSCL1 adheres to a strict evidence-driven development contract: **nothing is cla
 
 | Area | Status | Evidence / Verification Metric |
 |---|:---:|---|
-| **Remastered Live/Installer ISO** | `VM-VERIFIED` | `HSCL1-1.0.0-amd64.iso` (`d23a0bbe.`, source `6664491`, xz): live desktop at 4 GB under UEFI (QEMU+WHPX), `qa_report.py` exit 0 with 9 checks, 11-page Control Center visual audit, 8 GB installation and installed boot with SDDM avatar verified; [`docs/img/showcase/01_desktop_clean.png`](docs/img/showcase/01_desktop_clean.png) is this artifact family's capture |
+| **Remastered Live/Installer ISO** | `VM-VERIFIED` | `HSCL1-1.0.0-amd64.iso` (`d23a0bbee06c…`, source `6664491`, xz): live desktop at 4 GB under UEFI (QEMU+WHPX), `qa_report.py` exit 0 with 9 checks, 11-page Control Center visual audit, 8 GB installation and installed boot with SDDM avatar verified; [`docs/img/showcase/01_desktop_clean.png`](docs/img/showcase/01_desktop_clean.png) is this artifact family's capture |
 | **Signed boot components present** | `TESTED` | `artifacts/sb-0.1.3-alpha.0/report.json`: Microsoft-signed `bootx64.efi`, Canonical-signed `grubx64.efi`, `vmlinuz`, `mmx64.efi`. A **positive Secure-Boot boot is not demonstrated** — the test firmware ran with Secure Boot off and the guest says so |
 | **LUKS2 Full-Disk Installation** | `VM-VERIFIED` | 40 GB virtual disk at 8 GB RAM: Argon2id, `/` = `0:0 755`, wrong passphrase refused, correct one unlocks, no passphrase in logs; image from the 0.1.3 line: [`docs/img/desktop-installed.png`](docs/img/desktop-installed.png) |
 | **Rust `hscl` CLI Workspace** | `TESTED` | `cargo test --all`: **276 passed, 0 failed**; `cargo clippy --all-targets -D warnings` and `cargo fmt --check` clean (Windows, 2026-11-13) |
@@ -325,10 +325,10 @@ HSCL1 adheres to a strict evidence-driven development contract: **nothing is cla
 
 ## 📦 Download & Verification
 
-Pre-release assets are hosted on [GitHub Releases](https://github.com/timfromhcs/HSCL1/releases). Because the ISO exceeds GitHub's 2 GiB per-file limit, it is distributed in numbered split parts with full cryptographic checksums.
+Stable and prerelease assets are hosted on [GitHub Releases](https://github.com/timfromhcs/HSCL1/releases). Because the ISO exceeds GitHub's 2 GiB per-file limit, it is distributed in numbered split parts with full cryptographic checksums. Integrity is verified with SHA-256; the release is **not** cryptographically signed.
 
 > [!NOTE]
-> **`v1.0.0` is the current stable release** (ISO `d23a0bbe.`, 5,027,201,024 bytes, built from `6664491`, xz). It brings verified SDDM user greeter avatar branding on installed systems, the full 11-page Control Center visual audit, live production deployment, and 21 evaluated release readiness gates.
+> **`v1.0.0` is the current stable release** (ISO `d23a0bbee06c…`, 5,027,201,024 bytes, built from `6664491`, xz). It brings verified SDDM user greeter avatar branding on installed systems, the full 11-page Control Center visual audit, live production deployment, and 21 evaluated release readiness gates.
 
 ```console
 # 1. Download release assets (parts + SHA256SUMS)
@@ -403,12 +403,13 @@ $ scripts/dev/wsl-cycle.sh iso --fast
 - [Hardware compatibility](docs/HARDWARE_COMPATIBILITY.md) - What is verified (virtual machines) and what is not (everything physical).
 - [Troubleshooting](docs/TROUBLESHOOTING.md) - Boot, installer, desktop, network and lab symptoms with the commands that diagnose them.
 - [Local AI](docs/LOCAL_AI.md) - Detection, backends, the model catalogue, storage, and the loopback server, with the unverified parts named.
-- [Known Limitations](docs/KNOWN_LIMITATIONS.md) — Honest disclosure of pre-alpha boundaries and gaps.
+- [Known Limitations](docs/KNOWN_LIMITATIONS.md) — Honest disclosure of the verified scope and remaining gaps.
 - [Architecture Overview](docs/ARCHITECTURE.md) — System layers, packaging, and interaction model.
 - [Threat Model & Security](docs/THREAT_MODEL.md) — Security assumptions and container isolation rules.
 - [Control Center](docs/CONTROL_CENTER.md) — The 11 pages, the read-only CLI allowlist, the shared page frame and how to add a page.
 - [Build Log](docs/BUILD_LOG.md) — Chronological engineering execution and test logs.
-- [Roadmap to v1.0.0](docs/superpowers/plans/2026-11-08-selfheal-masterplan.md) — Active self-healing research masterplan.
+- [Self-healing research masterplan](docs/superpowers/plans/2026-11-08-selfheal-masterplan.md) — Historical roadmap (v1.0.0 was released from it).
+- [Agent handoff plan](docs/AGENT_HANDOFF.md) — Current state, open work, gates and rules for continuing agents.
 - [Quality audit & visual QA (2026-11-09)](docs/QA_FINDINGS_2026-11-09.md) — What works, what is weak, every known defect.
 - [Autonomous work queue](docs/AUTONOMOUS_QUEUE.md) — The ordered list the agent loop executes.
 - [Miner firmware research](docs/miner/FIRMWARE_RESEARCH.md) — Current ESP-Miner/AxeOS facts and limits.
