@@ -4046,3 +4046,8 @@ In-guest proof: rebooted installed disk (`artifacts/boot-installed-rc13-avatar-t
   Dependabot x4). No local gates were runnable in the sandbox (no Python/Rust); all results come from CI.
 - Q-81 and Q-82 are DONE in the queue; Q-83 (new release) remains **BLOCKED** for the reason recorded in
   `docs/AGENT_HANDOFF.md`. `v1.0.0` remains the only verified stable release.
+
+- **Dependabot follow-up (same session):** PR #66 was re-targeted by Dependabot to `clap 4.6.9 -> 4.6.10`
+  (`clap_builder 4.6.7 -> 4.6.10`) with 8/8 green checks; the patch was applied with `git apply` and is part of the
+  final maintenance commit. No further dependency chasing is attempted here: any new Dependabot PR must follow the
+  same inspect-patch -> verify CI -> merge pattern rather than being blindly accepted.

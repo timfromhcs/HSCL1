@@ -41,7 +41,8 @@ Tor-geroutete Privacy-Session, Recovery-Key-Flow, Installer-Fault-Injection. Sie
    dass nur SHA-256, **keine** Signatur vorhanden ist; „pre-alpha boundaries“ → „verified scope and remaining gaps“;
    veralteter „Roadmap to v1.0.0“-Link als historisch markiert; Link auf diesen Handoff ergänzt.
 
-3. **Integriert:** PR [#68](https://github.com/timfromhcs/HSCL1/pull/68) mit Squash-Commit `6d3da28` in `main` gemergt (2026-11-29). PR-CI 8/8 grün, main-CI 12/12 grün, 0 Fehler. Die vier ursprünglichen Dependabot-PRs #64-#67 sind damit obsolet und können geschlossen werden.
+3. **Integriert:** PR [#68](https://github.com/timfromhcs/HSCL1/pull/68) mit Squash-Commit `6d3da28` in `main` gemergt (2026-11-29). PR-CI 8/8 grün, main-CI 12/12 grün, 0 Fehler.
+4. **Dependabot-Follow-up:** PR [#66](https://github.com/timfromhcs/HSCL1/pull/66) (clap `4.6.9` → `4.6.10`, inkl. `clap_builder`) nach 8/8 grünen Checks angewendet. #64/#65/#67 sind durch den Lockfile-Stand obsolet; weitere Dependabot-PRs folgen demselben Muster: erst Patches prüfen, dann CI, dann mergen.
 
 ---
 
@@ -49,7 +50,7 @@ Tor-geroutete Privacy-Session, Recovery-Key-Flow, Installer-Fault-Injection. Sie
 
 | Prio | Item | Gate (nicht verhandelbar) | Status |
 |---|---|---|---|
-| 1 | Die vier Dependabot-PRs auf GitHub schliessen, nachdem der lokale Lockfile-Commit auf `main` liegt | PR #64–#67 closed/merged, CI auf `main` grün | **BLOCKED** (Token, §4) |
+| 1 | Die vier Dependabot-PRs auf GitHub schliessen, nachdem der lokale Lockfile-Commit auf `main` liegt | PR #64–#67 closed/merged, CI auf `main` grün | **DONE/OBSOLETE** — #64/#65/#67 superseded by PR #68; #66 applied with 8/8 green checks; future Dependabot PRs use the same review→CI→merge loop |
 | 2 | Einen neuen Release-Kandidaten **nur** mit Build-Host bauen (≥100 GB frei, Python 3.14, Rust 1.93, KVM/SMM-fähig) | `scripts/verify-image.sh` + `qa_report.py` exit 0 + 8-GB-Install + Installed-Boot | **BLOCKED** (§4) |
 | 3 | Positiven Secure-Boot-Nachweis auf einem Linux-Host mit KVM+SMM oder CI mit Nested Virtualization | `HSCL_OVMF_VARS_MS` gesetzt, Guest bestätigt `SecureBoot=1` | **BLOCKED** (Host) |
 | 4 | Signierte Releases (Detached Signature + dokumentierter Public Key + Key-Rotation) | `SHA256SUMS.sig`, `verify_release_consistency.py` um Signaturcheck erweitert | **PLANNED** |
